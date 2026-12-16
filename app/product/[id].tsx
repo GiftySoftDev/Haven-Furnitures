@@ -14,7 +14,6 @@ import {
 import { colors, getProduct } from "../../src/data";
 import { useStore } from "../../src/store";
 import { C, F, money, shadow } from "../../src/theme";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function Details() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -23,8 +22,6 @@ export default function Details() {
   const { add } = useStore();
   const [qty, setQty] = useState(1);
   const [color, setColor] = useState(colors[0].name);
-
-  const { bottom } = useSafeAreaInsets();
 
   const { height } = useWindowDimensions();
 
@@ -38,7 +35,7 @@ export default function Details() {
       />
     );
   return (
-    <Screen>
+    <Screen bottom={30}>
       <View
         style={{
           height: height * 0.56,
@@ -168,7 +165,6 @@ export default function Details() {
         style={{
           marginTop: "auto",
           paddingTop: 32,
-          paddingBottom: Math.max(bottom, 16) + 8,
           flexDirection: "row",
           alignItems: "center",
           gap: 24,

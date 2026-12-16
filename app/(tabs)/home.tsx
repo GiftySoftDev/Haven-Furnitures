@@ -7,13 +7,11 @@ import { Icon, IconButton, P, Screen } from "../../src/components/ui";
 import { categories, images, popular } from "../../src/data";
 import { useStore } from "../../src/store";
 import { C, F, money, shadow } from "../../src/theme";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function Home() {
   const router = useRouter();
   const { add } = useStore();
   const [active, setActive] = useState(categories[0].id);
-  const { bottom } = useSafeAreaInsets();
   return (
     <Screen bottom={120}>
       <View
@@ -197,13 +195,7 @@ export default function Home() {
       </Text>
 
       <View
-        style={{
-          flexDirection: "row",
-          gap: 16,
-          alignItems: "flex-end",
-          marginTop: -40,
-          paddingBottom: Math.max(bottom, 16) + 8,
-        }}
+        style={{ flexDirection: "row", gap: 16, alignItems: "flex-end", marginTop: -40 }}
       >
         {popular.map((p) => (
           <Link key={p.id} href={`/product/${p.id}`} asChild>
