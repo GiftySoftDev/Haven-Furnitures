@@ -2,8 +2,9 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, Text, View, useWindowDimensions } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useViewport } from "../../src/components/PhoneFrame";
 import {
   Button,
   Empty,
@@ -25,7 +26,7 @@ export default function Details() {
   const [color, setColor] = useState(colors[0].name);
   const { bottom } = useSafeAreaInsets();
 
-  const { height } = useWindowDimensions();
+  const { height } = useViewport();
 
   if (!p)
     return (
@@ -51,17 +52,17 @@ export default function Details() {
           colors={["#E8E8E8", "#B1B1B1"]}
           style={{
             position: "absolute",
-            top: 0,
+            top: -10,
             alignSelf: "center",
             width: "52%",
-            height: height * 0.54,
+            height: height * 0.55,
             borderBottomLeftRadius: 24,
             borderBottomRightRadius: 24,
             overflow: "visible",
           }}
         />
 
-        {/* Chair image */}
+        {/* image */}
         <Image
           source={p.img.lg}
           contentFit="contain"

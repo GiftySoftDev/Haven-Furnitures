@@ -28,6 +28,17 @@ export const useViewport = () => {
   return framed ?? win;
 };
 
+/**
+ * Mobile browsers size `height: 100%` (and `100vh`) to the page *behind* their toolbars, so the
+ * bottom of the app (tab bar, Buy Now) ends up hidden under Safari's/Chrome's bottom panel.
+ * Pinning the root to the viewport with `position: fixed` + `100dvh` keeps it inside the part of
+ * the screen that is actually visible, and it follows the toolbars as they show and hide.
+ */
+const ROOT_CSS = `
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+#root { position: fixed; top: 0; left: 0; right: 0; bottom: 0; height: 100%; height: 100dvh; }
+`;
+
 const Clock = () => {
   const fmt = () => {
     const d = new Date();
@@ -164,6 +175,14 @@ export const PhoneFrame = ({ children }: { children: ReactNode }) => {
   const web = Platform.OS === "web";
   const framed = web && win.width >= MIN_W && win.height >= MIN_H;
 
+  useEffect(() => {
+    if (!web || document.getElementById("haven-viewport")) return;
+    const style = document.createElement("style");
+    style.id = "haven-viewport";
+    style.textContent = ROOT_CSS;
+    document.head.appendChild(style);
+  }, [web]);
+
   // The page itself must never scroll; only content inside the phone does
   useEffect(() => {
     if (!web) return;
@@ -182,6 +201,7 @@ export const PhoneFrame = ({ children }: { children: ReactNode }) => {
         <View
           style={{
             flex: 1,
+            minHeight: 0,
             width: "100%",
             maxWidth: 500,
             alignSelf: "center",

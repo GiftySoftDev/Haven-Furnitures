@@ -36,11 +36,9 @@ const NavBar = () => {
   return (
     <View
       style={{
-        position: "absolute",
-        zIndex: 10,
-        left: 20,
-        right: 20,
-        bottom: Math.max(bottom, 16),
+        alignSelf: "stretch",
+        marginHorizontal: 20,
+        marginBottom: Math.max(bottom, 16),
         flexDirection: "row",
         justifyContent: "space-around",
         gap: 16,
@@ -95,8 +93,10 @@ const NavBar = () => {
 
 export default function TabsLayout() {
   return (
-    <View style={{ flex: 1, backgroundColor: C.bg }}>
-      <Slot />
+    <View style={{ flex: 1, minHeight: 0, backgroundColor: C.bg }}>
+      <View style={{ flex: 1, minHeight: 0 }}>
+        <Slot />
+      </View>
       <NavBar />
     </View>
   );

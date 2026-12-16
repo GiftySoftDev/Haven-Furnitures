@@ -29,7 +29,7 @@ export const Screen = ({
   const { top } = useSafeAreaInsets();
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: C.bg }}
+      style={{ flex: 1, minHeight: 0, backgroundColor: C.bg }}
       contentContainerStyle={[
         {
           paddingTop: Math.max(top, 16) + 16,
