@@ -8,11 +8,10 @@ import {
 import { Stack } from "expo-router/js-stack";
 import { useEffect, useState } from "react";
 import { StatusBar } from "expo-status-bar";
-import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { PhoneFrame } from "../src/components/PhoneFrame";
 import { StoreProvider } from "../src/store";
 import { preloadAssets } from "../src/preload";
-import { C } from "../src/theme";
 import { dissolve } from "../src/transitions";
 
 export default function RootLayout() {
@@ -34,20 +33,9 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <StoreProvider>
         <StatusBar style="dark" />
-        {/* On wide web screens the app stays a centred phone-width column */}
-        <View style={{ flex: 1, backgroundColor: "#E5E5E5" }}>
-          <View
-            style={{
-              flex: 1,
-              width: "100%",
-              maxWidth: 500,
-              alignSelf: "center",
-              backgroundColor: C.bg,
-            }}
-          >
-            <Stack screenOptions={dissolve} />
-          </View>
-        </View>
+        <PhoneFrame>
+          <Stack screenOptions={dissolve} />
+        </PhoneFrame>
       </StoreProvider>
     </SafeAreaProvider>
   );

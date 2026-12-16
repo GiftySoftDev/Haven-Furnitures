@@ -80,7 +80,6 @@ export default function Cart() {
           paddingTop: Math.max(top, 16) + 16,
           paddingHorizontal: 20,
           zIndex: 5,
-          ...shadow,
         }}
       >
         <Header

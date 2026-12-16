@@ -9,6 +9,8 @@ export interface Product {
   category: string;
   /** 240 / 480 / 800 px renditions */
   img: { sm: Img; md: Img; lg: Img };
+  imgOffsetY?: number;
+  imgScale?: number;
 }
 
 export const images = {
@@ -75,6 +77,8 @@ export const products: Product[] = [
       md: require("../assets/img/sofa_2-480.webp"),
       lg: require("../assets/img/sofa_2-800.webp"),
     },
+    imgOffsetY: 12,
+    imgScale: 1.1,
   },
   {
     id: "velvet-armchair",
@@ -89,6 +93,8 @@ export const products: Product[] = [
       md: require("../assets/img/sofa_3-480.webp"),
       lg: require("../assets/img/sofa_3-800.webp"),
     },
+    imgOffsetY: 26,
+    imgScale: 1.3,
   },
   {
     id: "modern-sofa",
@@ -103,6 +109,8 @@ export const products: Product[] = [
       md: require("../assets/img/sofa_1-480.webp"),
       lg: require("../assets/img/sofa_1-800.webp"),
     },
+    imgOffsetY: 0,
+    imgScale: 1,
   },
 ];
 

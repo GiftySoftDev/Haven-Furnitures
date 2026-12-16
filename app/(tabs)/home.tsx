@@ -193,7 +193,9 @@ export default function Home() {
       >
         Most Popular
       </Text>
-      <View style={{ flexDirection: "row", gap: 16, alignItems: "flex-end" }}>
+      <View
+        style={{ flexDirection: "row", gap: 16, alignItems: "flex-end", marginTop: -40 }}
+      >
         {popular.map((p) => (
           <Link key={p.id} href={`/product/${p.id}`} asChild>
             <Pressable
@@ -201,23 +203,37 @@ export default function Home() {
               accessibilityLabel={p.name}
               style={{ flex: 1 }}
             >
-              <Image
-                source={p.img.md}
-                contentFit="contain"
-                style={{
-                  height: 200,
-                  width: "100%",
-                  zIndex: 2,
-                  transform: [{ scale: 1.1 }],
-                }}
-              />
               <View
                 style={{
-                  marginTop: -112,
+                  height: 230,
+                  width: "100%",
+                  zIndex: 2,
+                  justifyContent: "flex-end",
+                  alignItems: "center",
+                }}
+              >
+                <Image
+                  source={p.img.md}
+                  contentFit="contain"
+                  style={{
+                    width: "122%",
+                    height: 215,
+                    transform: [
+                      { translateY: p.imgOffsetY ?? 0 },
+                      { scale: p.imgScale ?? 1 },
+                    ],
+                  }}
+                />
+              </View>
+
+              <View
+                style={{
+                  marginTop: -120,
                   backgroundColor: "#fff",
                   borderRadius: 22,
                   padding: 16,
-                  paddingTop: 120,
+                  paddingTop: 150,
+                  ...shadow,
                 }}
               >
                 <Text
@@ -236,7 +252,7 @@ export default function Home() {
                     flexDirection: "row",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    marginTop: 1.5,
+                    marginTop: 6,
                   }}
                 >
                   <Text style={{ fontFamily: F.b, fontSize: 14, color: C.ink }}>
