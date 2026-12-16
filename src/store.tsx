@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components */
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   createContext,
   useCallback,
@@ -8,19 +8,18 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { getProduct } from "./data/data";
+import { getProduct } from "./data";
 
 export const DELIVERY = 2;
 export const DISCOUNT = 2;
-
-export interface CartLine {
+export interface Line {
   id: string;
   color: string;
   qty: number;
 }
 
 interface Store {
-  lines: CartLine[];
+  lines: Line[];
   count: number;
   subtotal: number;
   total: number;
@@ -32,67 +31,62 @@ interface Store {
   toggleFavorite: (id: string) => void;
   reset: () => void;
 }
-
-const StoreContext = createContext<Store | null>(null);
-
-function usePersisted<T>(key: string, initial: T) {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? (JSON.parse(raw) as T) : initial;
-    } catch {
-      return initial;
-    }
-  });
-  useEffect(() => {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      /* storage unavailable (private mode): keep in memory only */
-    }
-  }, [key, value]);
-  return [value, setValue] as const;
-}
+const Ctx = createContext<Store | null>(null);
 
 export const StoreProvider = ({ children }: { children: ReactNode }) => {
-  const [lines, setLines] = usePersisted<CartLine[]>("haven:cart", []);
-  const [favorites, setFavorites] = usePersisted<string[]>("haven:favorites", []);
+  const [lines, setLines] = useState<Line[]>([]);
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [ready, setReady] = useState(false);
 
+  useEffect(() => {
+    AsyncStorage.getItem("haven:state")
+      .then((raw) => {
+        if (raw) {
+          const s = JSON.parse(raw);
+          setLines(s.lines ?? []);
+          setFavorites(s.favorites ?? []);
+        }
+      })
+      .catch(() => {})
+      .finally(() => setReady(true));
+  }, []);
+  useEffect(() => {
+    if (ready)
+      AsyncStorage.setItem("haven:state", JSON.stringify({ lines, favorites })).catch(
+        () => {},
+      );
+  }, [ready, lines, favorites]);
+
+  const same = (l: Line, id: string, color: string) => l.id === id && l.color === color;
   const add = useCallback(
     (id: string, color: string, qty = 1) =>
-      setLines((prev) =>
-        prev.some((l) => l.id === id && l.color === color)
-          ? prev.map((l) => (l.id === id && l.color === color ? { ...l, qty: l.qty + qty } : l))
-          : [...prev, { id, color, qty }],
+      setLines((p) =>
+        p.some((l) => same(l, id, color))
+          ? p.map((l) => (same(l, id, color) ? { ...l, qty: l.qty + qty } : l))
+          : [...p, { id, color, qty }],
       ),
-    [setLines],
+    [],
   );
   const setQty = useCallback(
     (id: string, color: string, qty: number) =>
-      setLines((prev) =>
-        prev.map((l) => (l.id === id && l.color === color ? { ...l, qty: Math.max(1, qty) } : l)),
+      setLines((p) =>
+        p.map((l) => (same(l, id, color) ? { ...l, qty: Math.max(1, qty) } : l)),
       ),
-    [setLines],
+    [],
   );
   const remove = useCallback(
-    (id: string, color: string) =>
-      setLines((prev) => prev.filter((l) => !(l.id === id && l.color === color))),
-    [setLines],
+    (id: string, color: string) => setLines((p) => p.filter((l) => !same(l, id, color))),
+    [],
   );
-  const clearCart = useCallback(() => setLines([]), [setLines]);
   const toggleFavorite = useCallback(
     (id: string) =>
-      setFavorites((prev) => (prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id])),
-    [setFavorites],
+      setFavorites((p) => (p.includes(id) ? p.filter((f) => f !== id) : [...p, id])),
+    [],
   );
-  const reset = useCallback(() => {
-    setLines([]);
-    setFavorites([]);
-  }, [setLines, setFavorites]);
 
   const value = useMemo<Store>(() => {
     const valid = lines.filter((l) => getProduct(l.id));
-    const subtotal = valid.reduce((sum, l) => sum + getProduct(l.id)!.price * l.qty, 0);
+    const subtotal = valid.reduce((s, l) => s + getProduct(l.id)!.price * l.qty, 0);
     const count = valid.reduce((n, l) => n + l.qty, 0);
     return {
       lines: valid,
@@ -103,19 +97,20 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
       add,
       setQty,
       remove,
-      clearCart,
+      clearCart: () => setLines([]),
       toggleFavorite,
-      reset,
+      reset: () => {
+        setLines([]);
+        setFavorites([]);
+      },
     };
-  }, [lines, favorites, add, setQty, remove, clearCart, toggleFavorite, reset]);
+  }, [lines, favorites, add, setQty, remove, toggleFavorite]);
 
-  return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 };
 
 export const useStore = () => {
-  const ctx = useContext(StoreContext);
-  if (!ctx) throw new Error("useStore must be used inside <StoreProvider>");
-  return ctx;
+  const c = useContext(Ctx);
+  if (!c) throw new Error("useStore must be used inside <StoreProvider>");
+  return c;
 };
-
-export const money = (n: number) => `$${n.toFixed(2)}`;
