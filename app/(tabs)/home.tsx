@@ -3,15 +3,87 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Link, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
+import { useViewport } from "../../src/components/PhoneFrame";
 import { Icon, IconButton, P, Screen } from "../../src/components/ui";
 import { categories, images, popular } from "../../src/data";
 import { useStore } from "../../src/store";
 import { C, F, money, shadow } from "../../src/theme";
 
+// Mobile breakpoints (excludes tablets/desktops by capping at 480px)
+const MOBILE_MAX_WIDTH = 480;
+
+type MobileSize = "xs" | "sm" | "md" | "lg";
+
+type BannerMobileConfig = {
+  width: number;
+  height: number;
+  right: number;
+  bottom: number;
+  scaleX: number;
+  scaleY: number;
+  paddingTop: number;
+  paddingHorizontal: number;
+};
+
+const BANNER_CONFIG_BY_SIZE: Record<MobileSize, BannerMobileConfig> = {
+  xs: {
+    width: 196,
+    height: 178,
+    right: -18,
+    bottom: -4,
+    scaleX: -1.04,
+    scaleY: 1.05,
+    paddingTop: 12,
+    paddingHorizontal: 16,
+  },
+  sm: {
+    width: 218,
+    height: 198,
+    right: -20,
+    bottom: -4,
+    scaleX: -1.05,
+    scaleY: 1.06,
+    paddingTop: 16,
+    paddingHorizontal: 18,
+  },
+  md: {
+    width: 236,
+    height: 214,
+    right: -28,
+    bottom: -5,
+    scaleX: -1.054,
+    scaleY: 1.065,
+    paddingTop: 30,
+    paddingHorizontal: 22,
+  },
+  lg: {
+    width: 248,
+    height: 224,
+    right: -24,
+    bottom: -5,
+    scaleX: -1.054,
+    scaleY: 1.065,
+    paddingTop: 40,
+    paddingHorizontal: 24,
+  },
+};
+
+function getMobileSize(width: number): MobileSize {
+  if (width < 360) return "xs";
+  if (width <= 375) return "sm";
+  if (width < 414) return "md";
+  return "lg";
+}
+
 export default function Home() {
   const router = useRouter();
   const { add } = useStore();
   const [active, setActive] = useState(categories[0].id);
+
+  const viewport = useViewport();
+  const mobileW = Math.min(viewport.width, MOBILE_MAX_WIDTH);
+  const banner = BANNER_CONFIG_BY_SIZE[getMobileSize(mobileW)];
+
   return (
     <Screen bottom={24}>
       <View
@@ -47,7 +119,7 @@ export default function Home() {
         </IconButton>
       </View>
 
-      <View style={{ marginTop: 24, paddingTop: 40 }}>
+      <View style={{ marginTop: 24, paddingTop: banner.paddingTop }}>
         <LinearGradient
           colors={["#B1B1B1", "#E3E3E3"]}
           start={{ x: 0, y: 0 }}
@@ -55,7 +127,8 @@ export default function Home() {
           style={{
             minHeight: 152,
             borderRadius: 24,
-            padding: 24,
+            paddingVertical: 24,
+            paddingHorizontal: banner.paddingHorizontal,
             justifyContent: "center",
             ...shadow,
           }}
@@ -108,11 +181,11 @@ export default function Home() {
           pointerEvents="none"
           style={{
             position: "absolute",
-            right: -24,
-            bottom: -5,
-            width: 248,
-            height: 224,
-            transform: [{ scaleX: -1.054 }, { scaleY: 1.065 }],
+            right: banner.right,
+            bottom: banner.bottom,
+            width: banner.width,
+            height: banner.height,
+            transform: [{ scaleX: banner.scaleX }, { scaleY: banner.scaleY }],
           }}
         />
       </View>

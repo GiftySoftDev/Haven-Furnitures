@@ -17,7 +17,12 @@ export const dissolve: StackNavigationOptions = {
   headerShown: false,
   animation: "fade",
   gestureEnabled: false,
-  cardStyle: { backgroundColor: C.bg },
+  // On web, React Navigation switches to "page mode" whenever the stack fills the whole browser
+  // window (every phone). Screens then grow to their full content height and expect the document
+  // to scroll, but this app locks page scrolling, so the tab bar and the bottom of long screens
+  // ended up below the visible area. Forcing a bounded card keeps every screen exactly as tall as
+  // the screen and lets only its own ScrollView scroll.
+  cardStyle: { backgroundColor: C.bg, flex: 1, minHeight: 0, overflow: "hidden" },
   transitionSpec: { open: spec, close: spec },
   cardStyleInterpolator: ({ current }) => ({
     cardStyle: { opacity: current.progress },
