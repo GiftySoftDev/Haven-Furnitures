@@ -3,6 +3,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, Text, View, useWindowDimensions } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   Button,
   Empty,
@@ -22,6 +23,7 @@ export default function Details() {
   const { add } = useStore();
   const [qty, setQty] = useState(1);
   const [color, setColor] = useState(colors[0].name);
+  const { bottom } = useSafeAreaInsets();
 
   const { height } = useWindowDimensions();
 
@@ -35,7 +37,7 @@ export default function Details() {
       />
     );
   return (
-    <Screen bottom={30}>
+    <Screen bottom={Math.max(30, bottom + 24)}>
       <View
         style={{
           height: height * 0.56,

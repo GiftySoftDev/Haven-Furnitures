@@ -37,6 +37,7 @@ const NavBar = () => {
     <View
       style={{
         position: "absolute",
+        zIndex: 10,
         left: 20,
         right: 20,
         bottom: Math.max(bottom, 16),

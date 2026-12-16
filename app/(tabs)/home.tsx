@@ -3,6 +3,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Link, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon, IconButton, P, Screen } from "../../src/components/ui";
 import { categories, images, popular } from "../../src/data";
 import { useStore } from "../../src/store";
@@ -11,9 +12,10 @@ import { C, F, money, shadow } from "../../src/theme";
 export default function Home() {
   const router = useRouter();
   const { add } = useStore();
+  const { bottom } = useSafeAreaInsets();
   const [active, setActive] = useState(categories[0].id);
   return (
-    <Screen bottom={120}>
+    <Screen bottom={Math.max(120, bottom + 88)}>
       <View
         style={{
           flexDirection: "row",
