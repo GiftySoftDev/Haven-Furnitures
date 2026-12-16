@@ -5,12 +5,15 @@ import {
   Inter_700Bold,
   useFonts,
 } from "@expo-google-fonts/inter";
-import { Stack } from "expo-router";
+import { Stack } from "expo-router/js-stack";
+import { useEffect, useState } from "react";
 import { StatusBar } from "expo-status-bar";
 import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StoreProvider } from "../src/store";
+import { preloadAssets } from "../src/preload";
 import { C } from "../src/theme";
+import { dissolve } from "../src/transitions";
 
 export default function RootLayout() {
   const [loaded] = useFonts({
@@ -19,7 +22,14 @@ export default function RootLayout() {
     Inter_600SemiBold,
     Inter_700Bold,
   });
-  if (!loaded) return null;
+  const [imagesReady, setImagesReady] = useState(false);
+  useEffect(() => {
+    // Never block the app on a failed download; the images just load normally
+    preloadAssets()
+      .catch(() => {})
+      .finally(() => setImagesReady(true));
+  }, []);
+  if (!loaded || !imagesReady) return null;
   return (
     <SafeAreaProvider>
       <StoreProvider>
@@ -35,12 +45,7 @@ export default function RootLayout() {
               backgroundColor: C.bg,
             }}
           >
-            <Stack
-              screenOptions={{
-                headerShown: false,
-                contentStyle: { backgroundColor: C.bg },
-              }}
-            />
+            <Stack screenOptions={dissolve} />
           </View>
         </View>
       </StoreProvider>

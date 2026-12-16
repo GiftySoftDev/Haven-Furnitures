@@ -24,7 +24,12 @@
       "favicon": "./assets/favicon.png",
       "name": "Haven Furniture"
     },
-    "plugins": ["expo-router", "expo-image", "expo-font"],
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-font",
+      "expo-asset"
+    ],
     "scheme": "haven",
     "experiments": {
       "typedRoutes": false
