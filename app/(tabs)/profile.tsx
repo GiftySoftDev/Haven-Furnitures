@@ -7,14 +7,14 @@ import { useStore } from "../../src/store";
 import { C, F, shadow } from "../../src/theme";
 
 export default function Profile() {
-  const { count, favorites, reset } = useStore();
+  const { count, favourites, reset } = useStore();
   const rows = [
     {
       to: "/cart",
       label: "My cart",
       value: `${count} ${count === 1 ? "item" : "items"}`,
     },
-    { to: "/favorites", label: "Favorites", value: `${favorites.length} saved` },
+    { to: "/favourites", label: "favourites", value: `${favourites.length} saved` },
     { to: "/shop", label: "Browse furniture", value: "" },
   ];
   return (
@@ -70,7 +70,7 @@ export default function Profile() {
         }}
       >
         <Text style={{ fontFamily: F.s, fontSize: 16, color: C.ink }}>
-          Clear cart and favorites
+          Clear cart and favourites
         </Text>
       </Pressable>
     </Screen>

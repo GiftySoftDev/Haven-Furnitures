@@ -3,12 +3,12 @@ import { Empty, Header, ProductCard, Screen } from "../../src/components/ui";
 import { products } from "../../src/data";
 import { useStore } from "../../src/store";
 
-export default function Favorites() {
-  const { favorites } = useStore();
-  const saved = products.filter((p) => favorites.includes(p.id));
+export default function favourites() {
+  const { favourites } = useStore();
+  const saved = products.filter((p) => favourites.includes(p.id));
   return (
     <Screen bottom={120}>
-      <Header title="Favorites" back={false} />
+      <Header title="favourites" back={false} />
       {saved.length === 0 ? (
         <Empty
           title="Nothing saved yet"

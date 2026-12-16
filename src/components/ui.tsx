@@ -105,6 +105,7 @@ export const IconButton = ({
         height: size,
         borderRadius: size / 2,
         transform: [{ scale: pressed ? 0.94 : 1 }],
+        ...shadow,
       },
     ]}
   >
@@ -137,19 +138,20 @@ export const Header = ({
       <Text accessibilityRole="header" style={s.title}>
         {title}
       </Text>
+
       <View style={[s.slot, { alignItems: "flex-end" }]}>{right}</View>
     </View>
   );
 };
 
 export const HeartButton = ({ id, size = 48 }: { id: string; size?: number }) => {
-  const { favorites, toggleFavorite } = useStore();
-  const on = favorites.includes(id);
+  const { favourites, toggleFavourite } = useStore();
+  const on = favourites.includes(id);
   return (
     <IconButton
       size={size}
-      label={on ? "Remove from favorites" : "Save to favorites"}
-      onPress={() => toggleFavorite(id)}
+      label={on ? "Remove from favourites" : "Save to favourites"}
+      onPress={() => toggleFavourite(id)}
     >
       <Icon
         d={P.heart}
@@ -202,7 +204,7 @@ export const Stepper = ({
       onPress={() => onChange(value - 1)}
       style={[s.step, { backgroundColor: value <= 1 ? C.soft : C.ink }]}
     >
-      <Icon d={P.minus} size={14} color="#fff" stroke={2} />
+      <Icon d={P.minus} size={14} color="#fff" stroke={2.5} />
     </Pressable>
     <Text
       style={{
@@ -220,7 +222,7 @@ export const Stepper = ({
       onPress={() => onChange(value + 1)}
       style={[s.step, { backgroundColor: C.ink }]}
     >
-      <Icon d={P.plus} size={14} color="#fff" stroke={2} />
+      <Icon d={P.plus} size={14} color="#fff" stroke={2.5} />
     </Pressable>
   </View>
 );
@@ -327,8 +329,8 @@ const s = StyleSheet.create({
   title: {
     flex: 1,
     textAlign: "center",
-    fontFamily: F.s,
-    fontSize: 18,
+    fontFamily: F.b,
+    fontSize: 20,
     color: C.ink,
   },
   btn: {

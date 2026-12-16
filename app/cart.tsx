@@ -76,7 +76,12 @@ export default function Cart() {
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
       <View
-        style={{ paddingTop: Math.max(top, 16) + 16, paddingHorizontal: 20, zIndex: 5 }}
+        style={{
+          paddingTop: Math.max(top, 16) + 16,
+          paddingHorizontal: 20,
+          zIndex: 5,
+          ...shadow,
+        }}
       >
         <Header
           title="My Cart"
@@ -123,7 +128,7 @@ export default function Cart() {
         <>
           <ScrollView
             style={{ flex: 1 }}
-            contentContainerStyle={{ padding: 20, paddingTop: 24, gap: 16 }}
+            contentContainerStyle={{ padding: 20, paddingTop: 30, gap: 20 }}
           >
             {lines.map((l) => {
               const p = getProduct(l.id)!;
@@ -136,7 +141,8 @@ export default function Cart() {
                     gap: 16,
                     backgroundColor: "#fff",
                     borderRadius: 16,
-                    padding: 12,
+                    paddingHorizontal: 12,
+                    paddingVertical: 6,
                     ...shadow,
                     shadowOpacity: 0.06,
                   }}
@@ -146,7 +152,7 @@ export default function Cart() {
                       <Image
                         source={p.img.sm}
                         contentFit="contain"
-                        style={{ width: 96, height: 96 }}
+                        style={{ width: 100, height: 100 }}
                       />
                     </Pressable>
                   </Link>
@@ -173,10 +179,17 @@ export default function Cart() {
                         }}
                       />
                     </View>
-                    <Text style={{ fontFamily: F.r, fontSize: 16, color: C.mute }}>
+                    <Text
+                      style={{
+                        marginTop: 2,
+                        fontFamily: F.r,
+                        fontSize: 16,
+                        color: C.mute,
+                      }}
+                    >
                       {money(p.price)}
                     </Text>
-                    <View style={{ marginTop: 8, alignSelf: "flex-start" }}>
+                    <View style={{ marginTop: 12, alignSelf: "flex-start" }}>
                       <Stepper value={l.qty} onChange={(q) => setQty(l.id, l.color, q)} />
                     </View>
                   </View>
@@ -186,7 +199,7 @@ export default function Cart() {
                     onPress={() => remove(l.id, l.color)}
                     style={{ alignSelf: "flex-start", padding: 8 }}
                   >
-                    <Icon d={P.close} size={14} stroke={1.8} />
+                    <Icon d={P.close} size={14} stroke={3.5} />
                   </Pressable>
                 </View>
               );
@@ -201,9 +214,18 @@ export default function Cart() {
               paddingBottom: Math.max(bottom, 16) + 8,
             }}
           >
-            <Row label="Sub total" value={money(subtotal)} />
-            <Row label="Delivery" value={money(DELIVERY)} />
-            <Row label="Discount" value={`- ${money(DISCOUNT)}`} />
+            <View
+              style={{
+                flexDirection: "column",
+                gap: 4,
+                borderBottomWidth: 1,
+                paddingBottom: 10,
+              }}
+            >
+              <Row label="Sub total" value={money(subtotal)} />
+              <Row label="Delivery" value={money(DELIVERY)} />
+              <Row label="Discount" value={`- ${money(DISCOUNT)}`} />
+            </View>
             <View
               style={{
                 flexDirection: "row",

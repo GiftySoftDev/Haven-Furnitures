@@ -21,8 +21,8 @@ npm run typecheck
 
 ## Structure
 
-- `app/`: file-based routes. `index` (welcome), `(tabs)/` home, shop, favorites, profile with the floating nav bar, `product/[id]`, `cart`.
-- `src/store.tsx`: cart and favorites, persisted with AsyncStorage (localStorage on web).
+- `app/`: file-based routes. `index` (welcome), `(tabs)/` home, shop, favourites, profile with the floating nav bar, `product/[id]`, `cart`.
+- `src/store.tsx`: cart and favourites, persisted with AsyncStorage (localStorage on web).
 - `src/data.ts`: products, categories, colours. Images come in 240/480/800px WebP.
 - `src/components/ui.tsx`: shared header, buttons, stepper, product card.
 

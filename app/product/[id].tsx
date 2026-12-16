@@ -2,7 +2,7 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text, View, useWindowDimensions } from "react-native";
 import {
   Button,
   Empty,
@@ -22,6 +22,9 @@ export default function Details() {
   const { add } = useStore();
   const [qty, setQty] = useState(1);
   const [color, setColor] = useState(colors[0].name);
+
+  const { height } = useWindowDimensions();
+
   if (!p)
     return (
       <Empty
@@ -33,17 +36,30 @@ export default function Details() {
     );
   return (
     <Screen>
-      <Header title="Details" right={<HeartButton id={p.id} />} />
-      <LinearGradient
-        colors={["#E8E8E8", "#B1B1B1"]}
+      <View
         style={{
-          width: "52%",
-          height: 384,
-          alignSelf: "center",
-          marginTop: 16,
-          borderRadius: 24,
+          height: height * 0.56,
+          position: "relative",
+          marginTop: -24,
+          overflow: "visible",
         }}
       >
+        {/* Background card */}
+        <LinearGradient
+          colors={["#E8E8E8", "#B1B1B1"]}
+          style={{
+            position: "absolute",
+            top: 0,
+            alignSelf: "center",
+            width: "52%",
+            height: height * 0.54,
+            borderBottomLeftRadius: 24,
+            borderBottomRightRadius: 24,
+            overflow: "visible",
+          }}
+        />
+
+        {/* Chair image */}
         <Image
           source={p.img.lg}
           contentFit="contain"
@@ -51,20 +67,34 @@ export default function Details() {
           accessibilityLabel={p.name}
           style={{
             position: "absolute",
-            left: "-45%",
-            right: "-45%",
-            top: "-8%",
-            bottom: "-8%",
+            width: "90%",
+            height: height * 0.5,
+            alignSelf: "center",
+            top: height * 0.07,
+            zIndex: 2,
           }}
         />
-      </LinearGradient>
+
+        {/* Header on top of the image background */}
+        <View
+          style={{
+            position: "absolute",
+            top: 30,
+            left: 0,
+            right: 0,
+            zIndex: 3,
+          }}
+        >
+          <Header title="Details" right={<HeartButton id={p.id} />} />
+        </View>
+      </View>
       <View
         style={{
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "space-between",
           gap: 12,
-          marginTop: 24,
+          marginTop: 10,
         }}
       >
         <Text
@@ -96,24 +126,40 @@ export default function Details() {
         accessibilityRole="radiogroup"
         style={{ flexDirection: "row", gap: 14, marginTop: 12 }}
       >
-        {colors.map((c) => (
-          <Pressable
-            key={c.name}
-            accessibilityRole="radio"
-            accessibilityLabel={c.name}
-            accessibilityState={{ checked: color === c.name }}
-            onPress={() => setColor(c.name)}
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: 20,
-              backgroundColor: c.hex,
-              borderWidth: color === c.name ? 2 : 0,
-              borderColor: C.ink,
-              ...shadow,
-            }}
-          />
-        ))}
+        {colors.map((c) => {
+          const selected = color === c.name;
+
+          return (
+            <Pressable
+              key={c.name}
+              accessibilityRole="radio"
+              accessibilityLabel={c.name}
+              accessibilityState={{ checked: selected }}
+              onPress={() => setColor(c.name)}
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 20,
+                backgroundColor: "#fff",
+                borderWidth: selected ? 2 : 0,
+                borderColor: C.ink,
+                alignItems: "center",
+                justifyContent: "center",
+                padding: selected ? 1.5 : 0,
+                ...shadow,
+              }}
+            >
+              <View
+                style={{
+                  flex: 1,
+                  width: "100%",
+                  borderRadius: 20,
+                  backgroundColor: c.hex,
+                }}
+              />
+            </Pressable>
+          );
+        })}
       </View>
       <View
         style={{

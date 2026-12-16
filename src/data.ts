@@ -109,8 +109,8 @@ export const products: Product[] = [
 export const getProduct = (id?: string) => products.find((p) => p.id === id);
 export const popular = ["velvet-armchair", "chesterfield"].map((id) => getProduct(id)!);
 export const colors = [
-  { name: "Grey", hex: "#A8A3A3" },
-  { name: "Coral", hex: "#F27A82" },
-  { name: "Blush", hex: "#E0BFC6" },
-  { name: "Mauve", hex: "#C382AC" },
+  { name: "Grey", hex: "#A5A09D" },
+  { name: "Coral", hex: "#EE7980" },
+  { name: "Blush", hex: "#DBBFC4" },
+  { name: "Mauve", hex: "#C484A4" },
 ];

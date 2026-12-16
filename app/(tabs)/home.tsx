@@ -29,13 +29,13 @@ export default function Home() {
           />
           <Text
             style={{
-              fontFamily: F.m,
+              fontFamily: F.s,
               fontSize: 14,
               lineHeight: 19,
               color: C.ink,
             }}
           >
-            {"Discover Your\nFavorite Furniture"}
+            {"Discover Your\nFavourite Furniture"}
           </Text>
         </View>
         <IconButton
@@ -47,7 +47,7 @@ export default function Home() {
         </IconButton>
       </View>
 
-      <View style={{ marginTop: 24, paddingTop: 24 }}>
+      <View style={{ marginTop: 24, paddingTop: 40 }}>
         <LinearGradient
           colors={["#B1B1B1", "#E3E3E3"]}
           start={{ x: 0, y: 0 }}
@@ -108,11 +108,11 @@ export default function Home() {
           pointerEvents="none"
           style={{
             position: "absolute",
-            right: -12,
+            right: -24,
             bottom: 0,
-            width: 224,
-            height: 248,
-            transform: [{ scaleX: -1 }],
+            width: 248,
+            height: 224,
+            transform: [{ scaleX: -1.054 }],
           }}
         />
       </View>
@@ -159,9 +159,9 @@ export default function Home() {
               style={{
                 height: on ? 48 : 52,
                 width: on ? undefined : 52,
-                paddingHorizontal: on ? 14 : 0,
+                paddingHorizontal: on ? 10 : 0,
                 flexDirection: "row",
-                gap: 8,
+                gap: 4,
                 alignItems: "center",
                 justifyContent: "center",
                 borderRadius: 999,
@@ -204,7 +204,12 @@ export default function Home() {
               <Image
                 source={p.img.md}
                 contentFit="contain"
-                style={{ height: 208, width: "100%", zIndex: 2 }}
+                style={{
+                  height: 200,
+                  width: "100%",
+                  zIndex: 2,
+                  transform: [{ scale: 1.1 }],
+                }}
               />
               <View
                 style={{
@@ -221,7 +226,9 @@ export default function Home() {
                 >
                   {p.name}
                 </Text>
-                <Text style={{ fontFamily: F.r, fontSize: 12, color: C.mute }}>
+                <Text
+                  style={{ marginTop: 2, fontFamily: F.r, fontSize: 12, color: C.mute }}
+                >
                   {p.subtitle}
                 </Text>
                 <View
@@ -229,10 +236,10 @@ export default function Home() {
                     flexDirection: "row",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    marginTop: 2,
+                    marginTop: 1.5,
                   }}
                 >
-                  <Text style={{ fontFamily: F.s, fontSize: 14, color: C.ink }}>
+                  <Text style={{ fontFamily: F.b, fontSize: 14, color: C.ink }}>
                     {money(p.price)}
                   </Text>
                   <Pressable
@@ -254,7 +261,7 @@ export default function Home() {
                     }}
                   >
                     <Icon
-                      d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 .97-.76L20 7H6"
+                      d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 .97-.76L20 7H6M10.2 20a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Zm8 0a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z"
                       size={16}
                       color="#fff"
                       stroke={1.8}

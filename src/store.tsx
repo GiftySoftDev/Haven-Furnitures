@@ -23,19 +23,19 @@ interface Store {
   count: number;
   subtotal: number;
   total: number;
-  favorites: string[];
+  favourites: string[];
   add: (id: string, color: string, qty?: number) => void;
   setQty: (id: string, color: string, qty: number) => void;
   remove: (id: string, color: string) => void;
   clearCart: () => void;
-  toggleFavorite: (id: string) => void;
+  toggleFavourite: (id: string) => void;
   reset: () => void;
 }
 const Ctx = createContext<Store | null>(null);
 
 export const StoreProvider = ({ children }: { children: ReactNode }) => {
   const [lines, setLines] = useState<Line[]>([]);
-  const [favorites, setFavorites] = useState<string[]>([]);
+  const [favourites, setfavourites] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
         if (raw) {
           const s = JSON.parse(raw);
           setLines(s.lines ?? []);
-          setFavorites(s.favorites ?? []);
+          setfavourites(s.favourites ?? []);
         }
       })
       .catch(() => {})
@@ -52,10 +52,10 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
   }, []);
   useEffect(() => {
     if (ready)
-      AsyncStorage.setItem("haven:state", JSON.stringify({ lines, favorites })).catch(
+      AsyncStorage.setItem("haven:state", JSON.stringify({ lines, favourites })).catch(
         () => {},
       );
-  }, [ready, lines, favorites]);
+  }, [ready, lines, favourites]);
 
   const same = (l: Line, id: string, color: string) => l.id === id && l.color === color;
   const add = useCallback(
@@ -78,9 +78,9 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
     (id: string, color: string) => setLines((p) => p.filter((l) => !same(l, id, color))),
     [],
   );
-  const toggleFavorite = useCallback(
+  const toggleFavourite = useCallback(
     (id: string) =>
-      setFavorites((p) => (p.includes(id) ? p.filter((f) => f !== id) : [...p, id])),
+      setfavourites((p) => (p.includes(id) ? p.filter((f) => f !== id) : [...p, id])),
     [],
   );
 
@@ -93,18 +93,18 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
       count,
       subtotal,
       total: count ? subtotal + DELIVERY - DISCOUNT : 0,
-      favorites,
+      favourites,
       add,
       setQty,
       remove,
       clearCart: () => setLines([]),
-      toggleFavorite,
+      toggleFavourite,
       reset: () => {
         setLines([]);
-        setFavorites([]);
+        setfavourites([]);
       },
     };
-  }, [lines, favorites, add, setQty, remove, toggleFavorite]);
+  }, [lines, favourites, add, setQty, remove, toggleFavourite]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 };

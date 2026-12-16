@@ -10,14 +10,14 @@ export default function Welcome() {
   const router = useRouter();
   const { top, bottom } = useSafeAreaInsets();
   const w = Math.min(useWindowDimensions().width, 500);
-  const hero = w * 1.3;
+  const hero = w * 1.5;
   return (
     <LinearGradient
       colors={["#F2F2F2", "#B1B1B1"]}
       style={{
         flex: 1,
         paddingHorizontal: 24,
-        paddingTop: Math.max(top, 16) + 40,
+        paddingTop: Math.max(top, 16) + 10,
         paddingBottom: Math.max(bottom, 16) + 16,
         justifyContent: "space-between",
         overflow: "hidden",
@@ -48,7 +48,7 @@ export default function Welcome() {
           style={{
             width: hero,
             height: hero,
-            transform: [{ translateX: hero * 0.18 }, { translateY: hero * 0.02 }],
+            transform: [{ translateX: hero * 0.21 }, { translateY: hero * 0.035 }],
           }}
         />
       </View>
