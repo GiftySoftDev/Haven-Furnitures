@@ -77,8 +77,8 @@ export const products: Product[] = [
       md: require("../assets/img/sofa_2-480.webp"),
       lg: require("../assets/img/sofa_2-800.webp"),
     },
-    imgOffsetY: 12,
-    imgScale: 1.1,
+    imgOffsetY: 6,
+    imgScale: 1.2,
   },
   {
     id: "velvet-armchair",
@@ -94,7 +94,7 @@ export const products: Product[] = [
       lg: require("../assets/img/sofa_3-800.webp"),
     },
     imgOffsetY: 26,
-    imgScale: 1.3,
+    imgScale: 1.25,
   },
   {
     id: "modern-sofa",

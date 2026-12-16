@@ -42,6 +42,7 @@ const NavBar = () => {
         bottom: Math.max(bottom, 16),
         flexDirection: "row",
         justifyContent: "space-around",
+        gap: 16,
         backgroundColor: "#fff",
         borderRadius: 999,
         paddingVertical: 14,
@@ -76,7 +77,7 @@ const NavBar = () => {
                   paddingHorizontal: 4,
                 }}
               >
-                <Text style={{ color: "#fff", fontSize: 10, fontFamily: F.s }}>
+                <Text style={{ color: "#fff", fontSize: 12, fontFamily: F.m }}>
                   {count}
                 </Text>
               </View>

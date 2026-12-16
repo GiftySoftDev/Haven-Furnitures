@@ -109,10 +109,10 @@ export default function Home() {
           style={{
             position: "absolute",
             right: -24,
-            bottom: 0,
+            bottom: -5,
             width: 248,
             height: 224,
-            transform: [{ scaleX: -1.054 }],
+            transform: [{ scaleX: -1.054 }, { scaleY: 1.065 }],
           }}
         />
       </View>
@@ -230,7 +230,7 @@ export default function Home() {
                 style={{
                   marginTop: -120,
                   backgroundColor: "#fff",
-                  borderRadius: 22,
+                  borderRadius: 8,
                   padding: 16,
                   paddingTop: 150,
                   ...shadow,
@@ -252,7 +252,7 @@ export default function Home() {
                     flexDirection: "row",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    marginTop: 6,
+                    marginTop: 3,
                   }}
                 >
                   <Text style={{ fontFamily: F.b, fontSize: 14, color: C.ink }}>
@@ -267,8 +267,8 @@ export default function Home() {
                       add(p.id, "Grey");
                     }}
                     style={{
-                      width: 36,
-                      height: 36,
+                      width: 28,
+                      height: 28,
                       borderRadius: 18,
                       backgroundColor: C.ink,
                       alignItems: "center",
@@ -277,7 +277,7 @@ export default function Home() {
                     }}
                   >
                     <Icon
-                      d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 .97-.76L20 7H6M10.2 20a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Zm8 0a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z"
+                      d="M6.28 4.62H18.73C19.32 4.62 19.86 4.84 20.25 5.26C20.64 5.67 20.83 6.23 20.79 6.82L20.25 14.32C20.17 15.36 19.23 16.24 18.19 16.24H7.54C6.96 16.24 6.42 16.01 6.03 15.58C5.64 15.15 5.45 14.6 5.5 14.02L6.28 4.62ZM2 2H3.74C4.47 2 5.16 2.39 5.65 2.93L6.28 4.62M9 8H21M8.25 20.75A1.25 1.25 0 1 0 8.25 23.25A1.25 1.25 0 1 0 8.25 20.75ZM16.25 20.75A1.25 1.25 0 1 0 16.25 23.25A1.25 1.25 0 1 0 16.25 20.75Z"
                       size={16}
                       color="#fff"
                       stroke={1.8}
